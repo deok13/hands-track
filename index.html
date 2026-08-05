@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filters — Hand Portal</title>
+    <meta name="description" content="Augmented reality hand-tracking filter portal in the browser. Use both hands to create a portal and switch between 8 visual filters.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hidden video source for webcam -->
+    <video id="webcam" playsinline></video>
+
+    <!-- Main output canvas -->
+    <canvas id="output"></canvas>
+
+    <!-- Loading overlay -->
+    <div id="loading">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+        </div>
+        <p class="loading-text">Loading hand tracking model<span class="dots"></span></p>
+        <p class="loading-sub">This may take a few seconds on first load</p>
+    </div>
+
+    <!-- UI overlay -->
+    <div id="ui-overlay">
+        <div id="filter-indicator">
+            <span id="filter-name">Grid</span>
+            <span class="divider"></span>
+            <span id="filter-number">1 / 8</span>
+        </div>
+        <p id="instructions">
+            Show both hands with index finger + thumb extended to create a portal.<br>
+            Close hands together to switch filter.
+        </p>
+    </div>
+
+    <!-- MediaPipe from CDN (loaded before our modules) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+
+    <!-- Our app code (ES modules) -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

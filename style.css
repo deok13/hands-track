@@ -1,0 +1,181 @@
+/* ── Reset & Base ─────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #08080e;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Webcam (hidden — only used as MediaPipe source) ── */
+#webcam {
+    display: none;
+}
+
+/* ── Canvas ───────────────────────────────────────────── */
+#output {
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 14px;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 4px 40px rgba(100, 60, 220, 0.12),
+        0 0 120px -40px rgba(120, 80, 255, 0.10);
+}
+
+/* ── Loading Overlay ──────────────────────────────────── */
+#loading {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #08080e;
+    z-index: 100;
+    gap: 20px;
+}
+
+.loader {
+    position: relative;
+    width: 56px;
+    height: 56px;
+}
+
+.loader-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2.5px solid transparent;
+}
+
+.loader-ring:nth-child(1) {
+    border-top-color: #a78bfa;
+    animation: spin 1s linear infinite;
+}
+
+.loader-ring:nth-child(2) {
+    border-right-color: #7c3aed;
+    animation: spin 1.5s linear infinite reverse;
+    inset: 5px;
+}
+
+.loader-ring:nth-child(3) {
+    border-bottom-color: #c4b5fd;
+    animation: spin 2s linear infinite;
+    inset: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    color: #e2e0e8;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.dots::after {
+    content: '';
+    animation: dots 1.4s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0%   { content: ''; }
+    25%  { content: '.'; }
+    50%  { content: '..'; }
+    75%  { content: '...'; }
+    100% { content: ''; }
+}
+
+.loading-sub {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 12px;
+}
+
+/* ── UI Overlay ───────────────────────────────────────── */
+#ui-overlay {
+    position: fixed;
+    bottom: 28px;
+    left: 0;
+    right: 0;
+    display: none; /* shown after model loads */
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* ── Filter Indicator (glassmorphism pill) ─────────── */
+#filter-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+    background: rgba(12, 12, 20, 0.72);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    border-radius: 100px;
+    color: #f1f0f5;
+    transition: border-color 0.3s ease;
+}
+
+#filter-indicator.switching {
+    animation: switchPulse 0.35s ease;
+}
+
+@keyframes switchPulse {
+    0%   { transform: scale(1);    border-color: rgba(167, 139, 250, 0.18); }
+    50%  { transform: scale(1.05); border-color: rgba(167, 139, 250, 0.55); box-shadow: 0 0 24px rgba(167, 139, 250, 0.15); }
+    100% { transform: scale(1);    border-color: rgba(167, 139, 250, 0.18); box-shadow: none; }
+}
+
+#filter-name {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+}
+
+.divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(167, 139, 250, 0.25);
+}
+
+#filter-number {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(167, 139, 250, 0.85);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Instructions (auto-fade) ─────────────────────── */
+#instructions {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.38);
+    text-align: center;
+    line-height: 1.6;
+    animation: fadeInOut 10s ease forwards;
+}
+
+@keyframes fadeInOut {
+    0%   { opacity: 0; transform: translateY(8px); }
+    10%  { opacity: 1; transform: translateY(0); }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
+}
